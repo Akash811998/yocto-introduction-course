@@ -4,9 +4,10 @@ Copyright (C) 2023 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-rm -f output/hello output/libmessage.so build/main.o build/message.o output/main.o output/message.o
-aarch64-linux-gcc -Wall -Wextra -O2 -c main.c -o build/main.o
-aarch64-linux-gcc -Wall -Wextra -O2 -fPIC -c message.c -o build/message.o
-aarch64-linux-gcc -shared -o output/libmessage.so build/message.o
-aarch64-linux-gcc -Loutput -Wl,-rpath,'$ORIGIN' -o output/hello build/main.o -lmessage
+rm -f output/hello output/libmessage.so output/.obj/main.o output/.obj/message.o output/main.o output/message.o build/main.o build/message.o
+if [ -d build ]; then rmdir build; fi
+aarch64-linux-gcc -Wall -Wextra -O2 -c main.c -o output/.obj/main.o
+aarch64-linux-gcc -Wall -Wextra -O2 -fPIC -c message.c -o output/.obj/message.o
+aarch64-linux-gcc -shared -o output/libmessage.so output/.obj/message.o
+aarch64-linux-gcc -Loutput -Wl,-rpath,'$ORIGIN' -o output/hello output/.obj/main.o -lmessage
 Build exit status: 0
